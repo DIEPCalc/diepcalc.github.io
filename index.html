@@ -12,9 +12,9 @@
 /* VOICE: clinical, exact, calm — a planning worksheet a surgeon trusts.
    IDEA: the CTA measurement card from a reconstruction clinic.
    PICTURE: the vesica piscis lens on the abdomen, filling live with each hemi-flap's weight.
-   COLOUR and TYPE: white ground, deep ink, neutral greys, charcoal accent, flap tone as the only colour; IBM Plex Serif for the title only, Arial for all other text.
+   COLOUR and TYPE: white ground, deep ink, neutral greys, charcoal accent, flap red (#d7362c, matching the manuscript figures) as the only colour; IBM Plex Serif for the title only, Arial for all other text.
    LAYOUT: inputs left, live lens + results right; stacks under 760px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--panel:light-dark(#f6f6f7,#1e1e21);--ink:light-dark(#1d1d1f,#f2f2f3);--soft:light-dark(#636368,#a6a6ad);--line:light-dark(#e3e3e6,#34343a);--acc:light-dark(#1d1d1f,#f2f2f3);--onacc:light-dark(#ffffff,#141416);--accbg:light-dark(#fbefeb,#26262a);--warn:light-dark(#b3261e,#ff9a8a);--flap:light-dark(#d9886a,#e39a7c);--flapline:light-dark(#cc5a44,#f0b49b);--warnbg:light-dark(#fdecea,#3a1f1c);--guide:light-dark(#5a5a60,#b0b0b7);--meas:light-dark(#d0453a,#ff8a7a);--fat:light-dark(#ededf0,#2a2a2e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--panel:light-dark(#f6f6f7,#1e1e21);--ink:light-dark(#1d1d1f,#f2f2f3);--soft:light-dark(#636368,#a6a6ad);--line:light-dark(#e3e3e6,#34343a);--acc:light-dark(#1d1d1f,#f2f2f3);--onacc:light-dark(#ffffff,#141416);--accbg:light-dark(#fbeceb,#26262a);--warn:light-dark(#b3261e,#ff9a8a);--flap:light-dark(#e0574d,#ec7a70);--flapline:light-dark(#d7362c,#f4a8a0);--warnbg:light-dark(#fdecea,#3a1f1c);--guide:light-dark(#5a5a60,#b0b0b7);--meas:light-dark(#d7362c,#ff8a7a);--fat:light-dark(#ededf0,#2a2a2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,"Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
@@ -175,7 +175,7 @@ function calc(){
 function drawLens(wr,wl){
   const el=$('lens'),W=el.clientWidth||600,Hh=el.clientHeight||390;
   const r=Math.min(Hh*0.62,W/2.3), cx=W/2, top=Hh/2-r/2, bot=Hh/2+r/2, hw=Math.sqrt(3)/2*r;
-  const max=Math.max(wr||0,wl||0,1), fr=wr?0.30+0.35*wr/max:0.10, fl=wl?0.30+0.35*wl/max:0.10;
+  const max=Math.max(wr||0,wl||0,1), fr=wr?0.18+0.14*wr/max:0.08, fl=wl?0.18+0.14*wl/max:0.08;
   const lensR=`M${cx},${top} A${r},${r} 0 0 1 ${cx+hw},${Hh/2} A${r},${r} 0 0 1 ${cx},${bot} Z`;
   const lensL=`M${cx},${top} A${r},${r} 0 0 0 ${cx-hw},${Hh/2} A${r},${r} 0 0 0 ${cx},${bot} Z`;
   const small=W<420;
